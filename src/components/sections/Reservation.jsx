@@ -28,6 +28,67 @@ const Reservation = ({ selectedFormula }) => {
     });
   }, [selectedFormula]);
 
+  // Enregistrement WebMCP (pré-remplissage sécurisé, validation humaine requise)
+  useEffect(() => {
+    if (
+      typeof navigator === 'undefined' ||
+      !navigator.modelContext ||
+      typeof navigator.modelContext.registerTool !== 'function'
+    ) {
+      return;
+    }
+
+    const toolName = 'preparer_devis_massage_amma';
+
+    navigator.modelContext.registerTool({
+      name: toolName,
+      description:
+        "Pré-remplit le formulaire de demande de devis sous 48h pour une séance de massage Amma assis en entreprise à Chambéry et en Savoie (sans l'envoyer automatiquement).",
+      inputSchema: {
+        type: 'object',
+        properties: {
+          society: { type: 'string', description: "Nom de l'entreprise ou société" },
+          fullName: { type: 'string', description: 'Nom complet du contact' },
+          email: { type: 'string', description: 'Adresse e-mail professionnelle' },
+          phone: { type: 'string', description: 'Numéro de téléphone' },
+          address: { type: 'string', description: "Adresse d'intervention souhaitée (facultatif)" },
+          parking: {
+            type: 'string',
+            enum: ['oui', 'non', 'autre'],
+            description: 'Disponibilité de stationnement (oui, non, autre)'
+          },
+          message: { type: 'string', description: 'Formule souhaitée, date, nombre de participants ou précisions' }
+        },
+        required: ['society', 'fullName', 'email', 'phone']
+      },
+      execute: async (args = {}) => {
+        setFormData((prev) => ({
+          society: args.society ?? prev.society,
+          fullName: args.fullName ?? prev.fullName,
+          email: args.email ?? prev.email,
+          phone: args.phone ?? prev.phone,
+          address: args.address ?? prev.address,
+          parking: ['oui', 'non', 'autre'].includes(args.parking) ? args.parking : prev.parking,
+          message: args.message ?? prev.message
+        }));
+
+        document.getElementById('reservation')?.scrollIntoView({ behavior: 'smooth' });
+
+        return {
+          status: 'prefilled',
+          message:
+            "Le formulaire de demande de devis a été pré-rempli. Le visiteur peut vérifier ses informations et cliquer sur « Recevez un devis sous 48 heures » pour valider l'envoi."
+        };
+      }
+    });
+
+    return () => {
+      if (typeof navigator.modelContext?.unregisterTool === 'function') {
+        navigator.modelContext.unregisterTool(toolName);
+      }
+    };
+  }, []);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // null | 'success' | 'error'
 
@@ -125,7 +186,12 @@ const Reservation = ({ selectedFormula }) => {
           </div>
           
           <div className="lg:w-1/2 bg-white p-12 md:p-16">
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-6"
+              toolname="preparer_devis_massage_amma"
+              tooldescription="Pré-remplit le formulaire de demande de devis sous 48h pour une intervention de massage Amma assis en entreprise à Chambéry et en Savoie. L'utilisateur vérifie puis clique sur Envoyer."
+            >
               {/* Ligne 1 : Société & Nom Complet */}
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-2">
