@@ -47,6 +47,7 @@ const TarifsPro = ({ onSelectFormula }) => {
   return (
     <section id="tarifs" className="py-24 bg-gray-50/50">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="sr-only">Nos formules et tarifs en entreprise</h2>
         
         {/* Nouveaux blocs d'information en haut */}
         <div className="grid md:grid-cols-2 gap-8 mb-16">
@@ -55,7 +56,7 @@ const TarifsPro = ({ onSelectFormula }) => {
               <Calendar className="text-accent" size={24} />
             </div>
             <div>
-              <h4 className="font-bold text-gray-900 mb-2">Une proposition sur mesure</h4>
+              <h3 className="font-bold text-gray-900 mb-2">Une proposition sur mesure</h3>
               <div className="text-sm text-gray-600 leading-relaxed">
                  <p>Votre entreprise est présente sur plusieurs sites ? <br></br> Je m'adapte Selon vos contraintes et besoins.</p>
               </div>
@@ -66,7 +67,7 @@ const TarifsPro = ({ onSelectFormula }) => {
               <Package className="text-accent" size={24} />
             </div>
             <div>
-              <h4 className="font-bold text-gray-900 mb-2">L'apport de tout le matériel nécessaire</h4>
+              <h3 className="font-bold text-gray-900 mb-2">L'apport de tout le matériel nécessaire</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Je me déplace avec tout l'équipement nécessaire et mon principal outil de travail : mes mains.
               </p>

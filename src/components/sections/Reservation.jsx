@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Mail, Phone, MapPin } from 'lucide-react';
 
-const Reservation = () => {
+const FORMULA_PREFIX = 'Bonjour, je souhaite recevoir un devis pour : ';
+
+const Reservation = ({ selectedFormula }) => {
   const [formData, setFormData] = useState({
     society: '',
     fullName: '',
@@ -11,6 +13,20 @@ const Reservation = () => {
     parking: '',
     message: ''
   });
+
+  useEffect(() => {
+    if (!selectedFormula) return;
+    const cleanFormula = selectedFormula.replace(/\.$/, '');
+    setFormData((prev) => {
+      if (!prev.message.trim() || prev.message.startsWith(FORMULA_PREFIX)) {
+        return {
+          ...prev,
+          message: `${FORMULA_PREFIX}${cleanFormula}.`
+        };
+      }
+      return prev;
+    });
+  }, [selectedFormula]);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // null | 'success' | 'error'
@@ -90,7 +106,7 @@ const Reservation = () => {
             
             <div className="space-y-6">
               {[
-                "Praticable partout (bureau, domicile, événement)",
+                "Praticable partout en entreprise (bureau, salle de réunion, événement professionnel)",
                 "Se pratique habillé sur chaise ergonomique",
                 "Efficacité sur le stress et la fatigue",
                 "Format court et adaptable à votre emploi du temps",
@@ -113,8 +129,9 @@ const Reservation = () => {
               {/* Ligne 1 : Société & Nom Complet */}
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">Société</label>
+                  <label htmlFor="res-society" className="text-sm font-medium text-gray-700">Société</label>
                   <input 
+                    id="res-society"
                     type="text" 
                     name="society" 
                     value={formData.society}
@@ -125,8 +142,9 @@ const Reservation = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">Nom complet</label>
+                  <label htmlFor="res-fullName" className="text-sm font-medium text-gray-700">Nom complet</label>
                   <input 
+                    id="res-fullName"
                     type="text" 
                     name="fullName" 
                     value={formData.fullName}
@@ -141,8 +159,9 @@ const Reservation = () => {
               {/* Ligne 2 : Email & Téléphone */}
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">Email</label>
+                  <label htmlFor="res-email" className="text-sm font-medium text-gray-700">Email</label>
                   <input 
+                    id="res-email"
                     type="email" 
                     name="email" 
                     value={formData.email}
@@ -153,8 +172,9 @@ const Reservation = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">Téléphone</label>
+                  <label htmlFor="res-phone" className="text-sm font-medium text-gray-700">Téléphone</label>
                   <input 
+                    id="res-phone"
                     type="tel" 
                     name="phone" 
                     value={formData.phone}
@@ -169,8 +189,9 @@ const Reservation = () => {
               {/* Ligne 3 : Adresse d'intervention & Stationnement */}
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">Adresse d'intervention</label>
+                  <label htmlFor="res-address" className="text-sm font-medium text-gray-700">Adresse d'intervention</label>
                   <input 
+                    id="res-address"
                     type="text" 
                     name="address" 
                     value={formData.address}
@@ -180,8 +201,9 @@ const Reservation = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">Stationnement</label>
+                  <label htmlFor="res-parking" className="text-sm font-medium text-gray-700">Stationnement</label>
                   <select 
+                    id="res-parking"
                     name="parking" 
                     value={formData.parking}
                     onChange={handleChange}
@@ -197,8 +219,9 @@ const Reservation = () => {
 
               {/* Ligne 4 : Message */}
               <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">Message</label>
+                <label htmlFor="res-message" className="text-sm font-medium text-gray-700">Message</label>
                 <textarea 
+                  id="res-message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}

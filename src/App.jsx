@@ -88,7 +88,7 @@ function App() {
                 <h3 className="text-xl font-medium mb-6 text-secondary">Pourquoi choisir le Amma ?</h3>
                 <ul className="space-y-4">
                   {[
-                    "Praticable partout (bureau, domicile, événement)",
+                    "Praticable partout en entreprise (bureau, salle de réunion, événement professionnel)",
                     "Se pratique habillé sur chaise ergonomique",
                     "Efficacité sur le stress et la fatigue",
                     "Format court et adaptable à votre emploi du temps",
@@ -113,9 +113,9 @@ function App() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid md:grid-cols-4 gap-12 mb-12">
             <div className="md:col-span-2">
-              <h2 className="text-2xl font-serif mb-6">Massage Amma Chambéry</h2>
+              <p className="text-2xl font-serif mb-6">Massage Amma Chambéry</p>
               <p className="text-gray-400 max-w-sm font-light leading-relaxed">
-                Praticien certifié en massage Amma assis. J'accompagne particuliers et entreprises vers un mieux-être durable à Chambéry et sa région.
+                Praticien certifié en massage Amma assis. J'accompagne les entreprises et leurs équipes vers un mieux-être durable à Chambéry et sa région.
               </p>
             </div>
             <div>

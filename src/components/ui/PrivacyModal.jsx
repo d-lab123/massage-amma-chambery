@@ -76,7 +76,7 @@ const PrivacyModal = ({ isOpen, onClose }) => {
                   Le présent site est édité par <strong>Massage Amma Chambéry</strong> (Daniel Quenard), praticien certifié en massage Amma assis, intervenant à Chambéry et en région Auvergne-Rhône-Alpes.
                 </p>
                 <p className="mt-1">
-                  Contact pour toute question relative à vos données : <span className="font-medium text-secondary">contact@massage-amma-chambery.fr</span> (ou via le formulaire de contact du site).
+                  Contact pour toute question relative à vos données : <span className="font-medium text-secondary">contact.danielmassage@gmail.com</span> (ou via le formulaire de contact du site).
                 </p>
               </section>
 
@@ -100,7 +100,7 @@ const PrivacyModal = ({ isOpen, onClose }) => {
                 </p>
                 <ul className="list-disc pl-5 mt-2 space-y-1">
                   <li>La préparation et l'envoi de votre devis personnalisé sous 48 heures.</li>
-                  <li>L'organisation pratique et logistique des séances de massage Amma (en entreprise ou à domicile).</li>
+                  <li>L'organisation pratique et logistique des séances de massage Amma en entreprise.</li>
                   <li>La réponse à vos demandes d'information et le suivi de la relation client.</li>
                 </ul>
                 <p className="mt-2 font-medium text-gray-700">
