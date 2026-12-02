@@ -131,6 +131,11 @@ function App() {
               <h3 className="font-medium mb-6">Contact</h3>
               <ul className="space-y-4 text-gray-400 text-sm">
                 <li>Chambéry, Savoie</li>
+                <li>
+                  <a href="mailto:contact.danielmassage@gmail.com" className="hover:text-accent transition-colors">
+                    contact.danielmassage@gmail.com
+                  </a>
+                </li>
                 <li>Disponible sur rendez-vous</li>
               </ul>
             </div>

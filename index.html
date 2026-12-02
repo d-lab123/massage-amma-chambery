@@ -42,23 +42,102 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "HealthAndBeautyBusiness",
-        "name": "Massage Amma Chambéry",
-        "description": "Praticien certifié en massage Amma assis à Chambéry. Interventions dédiées aux entreprises (bureaux, séminaires et événements professionnels).",
-        "url": "https://massage-amma-chambery.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Chambéry",
-          "addressRegion": "Savoie",
-          "postalCode": "73000",
-          "addressCountry": "FR"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 45.5646,
-          "longitude": 5.9178
-        },
-        "priceRange": "€€"
+        "@graph": [
+          {
+            "@type": ["LocalBusiness", "HealthAndBeautyBusiness"],
+            "@id": "https://massage-amma-chambery.com/#business",
+            "name": "Massage Amma Chambéry",
+            "description": "Praticien certifié en massage Amma assis à Chambéry. Interventions dédiées aux entreprises (bureaux, séminaires et événements professionnels).",
+            "url": "https://massage-amma-chambery.com/",
+            "image": "https://massage-amma-chambery.com/hero-massage.webp",
+            "email": "contact.danielmassage@gmail.com",
+            "priceRange": "480 € - 520 € HT / jour",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Chambéry",
+              "addressRegion": "Savoie",
+              "postalCode": "73000",
+              "addressCountry": "FR"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 45.5646,
+              "longitude": 5.9178
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Chambéry"
+              },
+              {
+                "@type": "AdministrativeArea",
+                "name": "Savoie"
+              }
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Formules de massage Amma assis en entreprise",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "name": "Journée Unique",
+                  "description": "1 journée d'intervention en entreprise (5h de présence), praticien unique certifié, planning modulable (séances de 15, 20 ou 30 min).",
+                  "price": "520",
+                  "priceCurrency": "EUR",
+                  "url": "https://massage-amma-chambery.com/#tarifs"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Formule Régulière",
+                  "description": "Engagement de 12 journées par an (1 jour / mois), même praticien chaque mois, planning modulable (séances de 15, 20 ou 30 min).",
+                  "price": "480",
+                  "priceCurrency": "EUR",
+                  "url": "https://massage-amma-chambery.com/#tarifs"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Offre sur mesure",
+                  "description": "Intervention sur quelques heures ou créneaux ciblés en entreprise, adaptée à votre emploi du temps, sur devis.",
+                  "url": "https://massage-amma-chambery.com/#reservation"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://massage-amma-chambery.com/#website",
+            "url": "https://massage-amma-chambery.com/",
+            "name": "Massage Amma Chambéry",
+            "inLanguage": "fr-FR",
+            "publisher": {
+              "@id": "https://massage-amma-chambery.com/#business"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://massage-amma-chambery.com/#service-amma",
+            "name": "Massage Amma assis en entreprise",
+            "serviceType": "Massage Amma assis sur chaise ergonomique en entreprise",
+            "description": "Séances de massage Amma assis habillé sur chaise ergonomique (15, 20 ou 30 minutes) pour libérer les tensions, réduire le stress et renforcer la cohésion d'équipe. Tout le matériel est fourni.",
+            "provider": {
+              "@id": "https://massage-amma-chambery.com/#business"
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Chambéry"
+              },
+              {
+                "@type": "AdministrativeArea",
+                "name": "Savoie"
+              }
+            ],
+            "audience": {
+              "@type": "BusinessAudience",
+              "audienceType": "Entreprises et équipes professionnelles"
+            }
+          }
+        ]
       }
     </script>
   </head>
